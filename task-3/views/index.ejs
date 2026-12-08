@@ -1,0 +1,154 @@
+<%- include('partials/head') %>
+
+<!-- 1. Hero -->
+<header id="home" class="hero d-flex align-items-center">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 text-center text-lg-start">
+        <span class="badge rounded-pill badge-soft mb-3 fade-up">Level 2 · Task 3</span>
+        <h1 class="display-4 fw-bold text-white fade-up delay-1">
+          Build the web, <span class="gradient-text">front to back.</span>
+        </h1>
+        <p class="lead text-white-50 my-4 fade-up delay-2">
+          A responsive, multi-section page built with Bootstrap 5, custom CSS animations and an Express + EJS server.
+        </p>
+        <div class="d-flex gap-3 justify-content-center justify-content-lg-start fade-up delay-3">
+          <a href="#tracks" class="btn btn-accent btn-lg">Explore tracks</a>
+          <a href="#contact" class="btn btn-outline-light btn-lg">Get in touch</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="code-card float">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+<pre><code><span class="k">const</span> app = <span class="f">express</span>();
+app.<span class="f">get</span>(<span class="s">'/'</span>, (req, res) =&gt; {
+  res.<span class="f">render</span>(<span class="s">'index'</span>);
+});
+app.<span class="f">listen</span>(<span class="n">3003</span>);</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Features -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-head text-center reveal">
+      <h2 class="fw-bold">What this page demonstrates</h2>
+      <p class="text-muted">Hover a card to see the transition.</p>
+    </div>
+    <div class="row g-4">
+      <% features.forEach((f, i) => { %>
+        <div class="col-12 col-sm-6 col-lg-4 reveal" style="--delay: <%= i * 80 %>ms">
+          <div class="feature-card h-100">
+            <div class="feature-icon"><%= f.icon %></div>
+            <h3 class="h5 fw-semibold"><%= f.title %></h3>
+            <p class="text-muted mb-0"><%= f.text %></p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Tracks -->
+<section id="tracks" class="section bg-soft">
+  <div class="container">
+    <div class="section-head text-center reveal">
+      <h2 class="fw-bold">Four levels, eight tasks</h2>
+      <p class="text-muted">Click a level to see its topics.</p>
+    </div>
+    <div class="row g-4">
+      <% tracks.forEach((t, i) => { %>
+        <div class="col-12 col-md-6 col-xl-3 reveal" style="--delay: <%= i * 100 %>ms">
+          <div class="flip-card" tabindex="0">
+            <div class="flip-inner">
+              <div class="flip-front border-top border-4 border-<%= t.color %>">
+                <span class="text-<%= t.color %> fw-semibold small text-uppercase"><%= t.level %></span>
+                <h3 class="h4 fw-bold mt-2"><%= t.name %></h3>
+                <p class="text-muted small mb-0">Hover or tap to flip</p>
+              </div>
+              <div class="flip-back bg-<%= t.color %>">
+                <ul class="list-unstyled mb-0">
+                  <% t.topics.forEach(topic => { %><li>✓ <%= topic %></li><% }) %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Stats -->
+<section id="stats" class="section stats-band text-white">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3 reveal"><div class="stat" data-count="8">0</div><p>Tasks</p></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat" data-count="4">0</div><p>Levels</p></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat" data-count="5">0</div><p>Needed to pass</p></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat" data-count="100" data-suffix="%">0</div><p>Responsive</p></div>
+    </div>
+    <div class="mt-5 reveal">
+      <% [['HTML & EJS', 95], ['CSS & Bootstrap', 85], ['JavaScript', 80], ['Node & Express', 75]].forEach(([label, pct]) => { %>
+        <div class="d-flex justify-content-between small mb-1"><span><%= label %></span><span><%= pct %>%</span></div>
+        <div class="progress mb-3" role="progressbar" aria-valuenow="<%= pct %>" aria-valuemin="0" aria-valuemax="100" aria-label="<%= label %>">
+          <div class="progress-bar progress-animated" style="--target: <%= pct %>%"></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Contact -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="section-head text-center reveal">
+          <h2 class="fw-bold">Contact</h2>
+          <p class="text-muted">Submitted to the Express server and validated there.</p>
+        </div>
+
+        <% if (sent) { %>
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            Message sent. Thank you!
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <% } %>
+        <% if (error) { %>
+          <div class="alert alert-danger" role="alert"><%= error %></div>
+        <% } %>
+
+        <form action="/contact" method="POST" class="contact-card reveal needs-validation" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6 form-floating">
+              <input class="form-control" id="name" name="name" placeholder="Name" minlength="2" required value="<%= values.name || '' %>">
+              <label for="name" class="ms-2">Name</label>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="col-md-6 form-floating">
+              <input type="email" class="form-control" id="email" name="email" placeholder="Email" required value="<%= values.email || '' %>">
+              <label for="email" class="ms-2">Email</label>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+            <div class="col-12 form-floating">
+              <textarea class="form-control" id="message" name="message" placeholder="Message" style="height: 140px" minlength="10" required><%= values.message || '' %></textarea>
+              <label for="message" class="ms-2">Message</label>
+              <div class="invalid-feedback">At least 10 characters.</div>
+            </div>
+            <div class="col-12 text-end">
+              <button class="btn btn-accent btn-lg px-5" type="submit">Send</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/foot') %>

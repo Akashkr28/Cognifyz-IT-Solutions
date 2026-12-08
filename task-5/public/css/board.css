@@ -1,0 +1,65 @@
+/* Kanban board styles (on top of ui.css). */
+
+.board-col {
+  background: var(--ui-surface-2); border: 1px solid var(--ui-border); border-radius: 18px;
+  padding: 14px; min-height: 320px; height: 100%; transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+[data-bs-theme='dark'] .board-col { background: rgba(255, 255, 255, .02); }
+.board-col.drag-over { border-color: var(--ui-accent); border-style: dashed; background: rgba(var(--ui-accent-rgb), .06); box-shadow: inset 0 0 0 3px rgba(var(--ui-accent-rgb), .08); }
+.board-col header { display: flex; align-items: center; gap: .5rem; margin: 2px 4px 12px; }
+.board-col header h2 { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+.board-col header .count { margin-left: auto; font-size: .75rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; background: var(--ui-surface); border: 1px solid var(--ui-border); color: var(--ui-muted); }
+.board-col[data-status='todo'] > header .ui-dot { color: #94a3b8; }
+.board-col[data-status='in-progress'] > header .ui-dot { color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, .18); }
+.board-col[data-status='done'] > header .ui-dot { color: #10b981; }
+
+.task-card {
+  position: relative; cursor: grab; border-radius: 14px; overflow: hidden;
+  transition: transform .2s var(--ui-ease), box-shadow .2s var(--ui-ease), opacity .2s;
+  animation: ui-rise .35s var(--ui-ease) both;
+}
+.task-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: #94a3b8; }
+.task-card.p-high::before { background: #f43f5e; }
+.task-card.p-medium::before { background: #f59e0b; }
+.task-card.p-low::before { background: #10b981; }
+.task-card:hover { transform: translateY(-2px); box-shadow: var(--ui-shadow); }
+.task-card.dragging { opacity: .45; transform: rotate(1.5deg) scale(.98); cursor: grabbing; }
+.task-card .card-title { font-weight: 600; font-size: .95rem; line-height: 1.35; }
+.task-card.is-done .card-title { text-decoration: line-through; color: var(--ui-muted); }
+.task-card .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.task-card .actions { display: flex; gap: 2px; opacity: 0; transition: opacity .15s; }
+.task-card:hover .actions, .task-card:focus-within .actions { opacity: 1; }
+@media (hover: none) { .task-card .actions { opacity: 1; } }
+.task-card .actions .btn { --bs-btn-padding-y: .15rem; --bs-btn-padding-x: .45rem; --bs-btn-font-size: .85rem; border-radius: .5rem; }
+.task-card .owner { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; color: var(--ui-muted); }
+.task-card .owner .mini-avatar { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-size: .6rem; font-weight: 700; color: #fff; background: var(--ui-grad); }
+.ui-chip.overdue { color: #e11d48; background: rgba(225, 29, 72, .1); border-color: rgba(225, 29, 72, .2); }
+
+.toolbar .form-control, .toolbar .form-select { background-color: var(--ui-surface); }
+.search-wrap { position: relative; }
+.search-wrap .form-control { padding-left: 2.4rem; padding-right: 2.4rem; }
+.search-wrap .icon { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--ui-muted); pointer-events: none; }
+.search-wrap .ui-kbd { position: absolute; right: .7rem; top: 50%; transform: translateY(-50%); }
+
+.completion { height: 6px; border-radius: 99px; background: var(--ui-surface-2); overflow: hidden; }
+.completion span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #10b981, #34d399); border-radius: inherit; transition: width .6s var(--ui-ease); }
+
+details.api-panel summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600; color: var(--ui-muted); }
+details.api-panel summary::-webkit-details-marker { display: none; }
+details.api-panel summary::before { content: '▸'; transition: transform .2s; }
+details.api-panel[open] summary::before { transform: rotate(90deg); }
+.ui-console .m { font-weight: 700; color: #c4b5fd; }
+.ui-console .ok { color: #86efac; } .ui-console .bad { color: #fca5a5; } .ui-console .dim { color: #64748b; }
+
+/* Glass: columns are frosted panels; cards are near-solid with no blur,
+   so dragging many of them stays smooth. */
+.board-col {
+  background: var(--glass-bg); border-color: var(--glass-border); box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+[data-bs-theme='dark'] .board-col { background: var(--glass-bg); }
+.task-card {
+  background-color: var(--glass-strong); -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: var(--glass-edge), 0 4px 14px -8px rgba(15, 23, 42, .25);
+}
+.ui-empty { background: rgba(255, 255, 255, .06); }

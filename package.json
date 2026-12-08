@@ -1,0 +1,18 @@
+{
+  "name": "cognifyz-full-stack-internship",
+  "version": "1.0.0",
+  "private": true,
+  "description": "All 8 Full Stack Development internship tasks. Each task-N folder is its own project.",
+  "scripts": {
+    "start": "node start-all.js",
+    "install:all": "for d in task-*; do (cd \"$d\" && npm install); done",
+    "task1": "npm --prefix task-1 start",
+    "task2": "npm --prefix task-2 start",
+    "task3": "npm --prefix task-3 start",
+    "task4": "npm --prefix task-4 start",
+    "task5": "npm --prefix task-5 start",
+    "task6": "npm --prefix task-6 start",
+    "task7": "npm --prefix task-7 start",
+    "task8": "npm --prefix task-8 start"
+  }
+}

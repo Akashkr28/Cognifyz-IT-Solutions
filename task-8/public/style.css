@@ -1,0 +1,26 @@
+/* Task 8 styles on top of ui.css (shared theme). */
+.panel-head { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.panel-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0; background: linear-gradient(135deg, rgba(99, 102, 241, .16), rgba(217, 70, 239, .12)); }
+
+.health-pill { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 600; padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-muted); }
+.health-pill.up { color: #059669; border-color: rgba(5, 150, 105, .3); }
+.health-pill.up .ui-dot { box-shadow: 0 0 0 0 rgba(16, 185, 129, .6); animation: pulse 2s infinite; }
+.health-pill.down { color: #e11d48; border-color: rgba(225, 29, 72, .3); }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+
+.job-tile { height: 100%; padding: 12px; border-radius: 14px; background: var(--ui-surface-2); border: 1px solid var(--glass-border); }
+.job { border: 1px solid var(--glass-border); border-radius: 14px; padding: 12px 14px; background: var(--ui-surface); animation: ui-rise .3s var(--ui-ease) both; transition: border-color .3s; }
+.job .progress { height: 6px; border-radius: 99px; background: var(--ui-surface-2); }
+.job .progress-bar { border-radius: 99px; transition: width .4s var(--ui-ease); }
+.job.state-active { border-color: rgba(var(--ui-accent-rgb), .45); }
+.job.state-completed { border-color: rgba(16, 185, 129, .45); }
+.job.state-failed { border-color: rgba(244, 63, 94, .45); }
+.ui-chip b { color: var(--ui-text); }
+
+.badge-hit { background: #10b981; } .badge-miss { background: #f59e0b; } .badge-none, .badge-bypass { background: #64748b; }
+#headers { white-space: pre-wrap; color: #a5f3fc; }
+
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 150px; margin-top: 16px; padding-bottom: 20px; }
+.chart .bar { flex: 1; background: var(--ui-grad); border-radius: 8px 8px 3px 3px; position: relative; transition: height .6s var(--ui-ease); opacity: .9; }
+.chart .bar:hover { opacity: 1; }
+.chart .bar span { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--ui-muted); }

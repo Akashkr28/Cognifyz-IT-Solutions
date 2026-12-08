@@ -1,0 +1,13 @@
+{
+  "name": "cognifyz-task-5",
+  "version": "1.0.0",
+  "description": "Level 3 / Task 5 - RESTful CRUD API and a front end that consumes it",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch-path=server.js --watch-path=routes --watch-path=store.js server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

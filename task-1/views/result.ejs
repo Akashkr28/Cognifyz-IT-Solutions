@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title><%= title %> · Task 1</title>
+  <script src="/ui.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="logo">✦</span> Cognifyz Academy</div>
+    <button class="icon-btn" type="button" data-theme-toggle></button>
+  </div>
+
+  <main class="single">
+    <div class="card">
+      <% if (submission) { %>
+        <div class="center">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2><%= title %></h2>
+          <p class="sub">Thanks, <strong><%= submission.name %></strong>! Here is what the server received.</p>
+        </div>
+        <dl>
+          <div><dt>Name</dt><dd><%= submission.name %></dd></div>
+          <div><dt>Email</dt><dd><%= submission.email %></dd></div>
+          <div><dt>Course</dt><dd><%= submission.course %></dd></div>
+          <div><dt>Message</dt><dd><%= submission.message || '—' %></dd></div>
+          <div><dt>Submitted</dt><dd><%= submission.submittedAt %></dd></div>
+        </dl>
+      <% } else { %>
+        <div class="center">
+          <h2>404 · <%= title %></h2>
+          <p class="sub">That page does not exist.</p>
+        </div>
+      <% } %>
+      <div class="actions">
+        <a class="button" href="/">← Back to the form</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Register · Task 2</title>
+  <%- include('partials/styles') %>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="logo">✦</span> Cognifyz Academy</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="pill" href="/registrations">Registrations <b><%= count %></b></a>
+      <button class="icon-btn" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode"><span class="moon">☾</span><span class="sun">☀</span></button>
+    </div>
+  </div>
+
+  <main>
+    <span class="eyebrow">Level 1 · Task 2</span>
+    <h1>Internship <span class="grad-text">registration</span></h1>
+    <p class="lead">Fields are checked by inline JavaScript as you go, and checked again on the server when you submit.</p>
+
+    <form id="regForm" class="card" action="/register" method="POST" novalidate>
+      <div class="progress-wrap">
+        <span id="progressLabel">0 of 10 complete</span>
+        <div class="track" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+
+      <div class="card-body">
+        <% if (Object.keys(errors).length) { %>
+          <div class="banner" role="alert"><span>⚠</span><span>The server rejected the form. Fix the highlighted fields and try again.</span></div>
+        <% } %>
+
+        <div class="section-title">About you</div>
+        <div class="row">
+          <div class="field <%= errors.name ? 'invalid' : '' %>">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" value="<%= values.name || '' %>">
+            <div class="error" data-for="name"><%= errors.name || '' %></div>
+          </div>
+          <div class="field <%= errors.email ? 'invalid' : '' %>">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" value="<%= values.email || '' %>">
+            <div class="error" data-for="email"><%= errors.email || '' %></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field <%= errors.phone ? 'invalid' : '' %>">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+919876543210" autocomplete="tel" value="<%= values.phone || '' %>">
+            <div class="error" data-for="phone"><%= errors.phone || '' %></div>
+          </div>
+          <div class="field <%= errors.age ? 'invalid' : '' %>">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" placeholder="16 – 60" value="<%= Number.isFinite(values.age) ? values.age : '' %>">
+            <div class="error" data-for="age"><%= errors.age || '' %></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field <%= errors.gender ? 'invalid' : '' %>">
+            <label id="gender-label">Gender</label>
+            <div class="segmented" role="radiogroup" aria-labelledby="gender-label">
+              <% ['Male', 'Female', 'Other'].forEach(g => { %>
+                <label><input type="radio" name="gender" value="<%= g %>" <%= values.gender === g ? 'checked' : '' %>><%= g %></label>
+              <% }) %>
+            </div>
+            <div class="error" data-for="gender"><%= errors.gender || '' %></div>
+          </div>
+          <div class="field <%= errors.country ? 'invalid' : '' %>">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Select a country</option>
+              <% COUNTRIES.forEach(c => { %>
+                <option <%= values.country === c ? 'selected' : '' %>><%= c %></option>
+              <% }) %>
+            </select>
+            <div class="error" data-for="country"><%= errors.country || '' %></div>
+          </div>
+        </div>
+
+        <div class="section-title">Interests</div>
+        <div class="field <%= errors.interests ? 'invalid' : '' %>">
+          <div class="chips" role="group" aria-label="Areas of interest">
+            <% INTERESTS.forEach(i => { %>
+              <label><input type="checkbox" name="interests" value="<%= i %>" <%= (values.interests || []).includes(i) ? 'checked' : '' %>><%= i %></label>
+            <% }) %>
+          </div>
+          <div class="error" data-for="interests"><%= errors.interests || '' %></div>
+        </div>
+
+        <div class="section-title">Security</div>
+        <div class="row">
+          <div class="field <%= errors.password ? 'invalid' : '' %>">
+            <label for="password">Password</label>
+            <div class="pw">
+              <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+              <button type="button" data-reveal="password" aria-label="Show password">Show</button>
+            </div>
+            <div class="error" data-for="password"><%= errors.password || '' %></div>
+          </div>
+          <div class="field <%= errors.confirmPassword ? 'invalid' : '' %>">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="pw">
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat it" autocomplete="new-password">
+              <button type="button" data-reveal="confirmPassword" aria-label="Show password">Show</button>
+            </div>
+            <div class="error" data-for="confirmPassword"><%= errors.confirmPassword || '' %></div>
+          </div>
+        </div>
+
+        <div class="field <%= errors.terms ? 'invalid' : '' %>">
+          <label class="check"><input type="checkbox" name="terms" <%= values.terms ? 'checked' : '' %>> I accept the terms and conditions</label>
+          <div class="error" data-for="terms"><%= errors.terms || '' %></div>
+        </div>
+
+        <div class="hint">
+          <label class="check" style="font-weight:500;margin:0"><input type="checkbox" id="skipClient"><span>Demo: skip browser checks, so you can see the <b>server</b> reject bad data</span></label>
+        </div>
+
+        <button class="primary" type="submit">Create registration →</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Inline JavaScript: client-side validation. The server repeats every check. -->
+  <script>
+    const form = document.getElementById('regForm');
+    const val = (name) => (form.elements[name].value || '').trim();
+
+    const rules = {
+      name: () => {
+        const v = val('name');
+        if (v.length < 3 || v.length > 50) return 'Name must be 3–50 characters.';
+        if (!/^[A-Za-z .'-]+$/.test(v)) return 'Letters, spaces, dots, hyphens and apostrophes only.';
+      },
+      email: () => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')) ? '' : 'Enter a valid email address.'),
+      phone: () => (/^\+?[0-9]{10,13}$/.test(val('phone').replace(/[\s-]/g, '')) ? '' : 'Phone must be 10–13 digits.'),
+      age: () => {
+        const n = Number(val('age'));
+        return Number.isInteger(n) && n >= 16 && n <= 60 ? '' : 'Age must be between 16 and 60.';
+      },
+      gender: () => (form.querySelector('[name=gender]:checked') ? '' : 'Select a gender.'),
+      country: () => (val('country') ? '' : 'Select a country.'),
+      interests: () => (form.querySelector('[name=interests]:checked') ? '' : 'Pick at least one interest.'),
+      password: () => (form.elements.password.value.length >= 8 ? '' : 'At least 8 characters.'),
+      confirmPassword: () => (form.elements.confirmPassword.value && form.elements.confirmPassword.value === form.elements.password.value ? '' : 'Passwords do not match.'),
+      terms: () => (form.elements.terms.checked ? '' : 'You must accept the terms.'),
+    };
+
+    function check(name) {
+      const message = rules[name]() || '';
+      const box = form.querySelector(`.error[data-for="${name}"]`);
+      const field = box.closest('.field');
+      box.textContent = message;
+      field.classList.toggle('invalid', !!message);
+      field.classList.toggle('valid', !message);
+      return !message;
+    }
+
+    // Progress bar: how many rules currently pass (without showing errors yet).
+    function updateProgress() {
+      const names = Object.keys(rules);
+      const done = names.filter((n) => !rules[n]()).length;
+      document.getElementById('progressBar').style.width = `${(done / names.length) * 100}%`;
+      document.getElementById('progressLabel').textContent = `${done} of ${names.length} complete`;
+    }
+
+    // Validate a field as soon as the user leaves it or changes it.
+    Object.keys(rules).forEach((name) => {
+      form.querySelectorAll(`[name="${name}"]`).forEach((el) => {
+        el.addEventListener('blur', () => check(name));
+        el.addEventListener('change', () => check(name));
+      });
+    });
+    form.addEventListener('input', updateProgress);
+    form.addEventListener('change', updateProgress);
+
+    // Show / hide password.
+    form.querySelectorAll('[data-reveal]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const input = form.elements[btn.dataset.reveal];
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      })
+    );
+
+    form.addEventListener('submit', (e) => {
+      if (document.getElementById('skipClient').checked) return; // let the server validate
+      const allValid = Object.keys(rules).map(check).every(Boolean);
+      if (!allValid) {
+        e.preventDefault();
+        const first = form.querySelector('.invalid input, .invalid select');
+        first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        first?.focus({ preventScroll: true });
+      }
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>

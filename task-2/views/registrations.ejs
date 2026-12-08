@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Registrations · Task 2</title>
+  <%- include('partials/styles') %>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="logo">✦</span> Cognifyz Academy</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="pill" href="/">+ New registration</a>
+      <button class="icon-btn" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode"><span class="moon">☾</span><span class="sun">☀</span></button>
+    </div>
+  </div>
+  <main>
+    <span class="eyebrow">Temporary server storage</span>
+    <h1>Stored <span class="grad-text">registrations</span></h1>
+    <p class="lead">Kept in server memory only, so restarting the server clears this list. Passwords are stored as salted hashes and never shown.</p>
+
+    <% if (registrations.length === 0) { %>
+      <div class="card"><div class="card-body" style="text-align:center;color:var(--muted);padding:48px 24px">
+        <div style="font-size:36px;margin-bottom:8px">🗂</div>
+        <p style="margin:0 0 18px">No registrations yet.</p>
+        <a class="button" href="/" style="width:auto">Create the first one →</a>
+      </div></div>
+    <% } else { %>
+      <div class="card" style="overflow-x:auto">
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Age</th><th>Country</th><th>Interests</th><th>When</th></tr></thead>
+          <tbody>
+          <% registrations.forEach(r => { %>
+            <tr>
+              <td style="color:var(--muted)"><%= r.id %></td>
+              <td style="white-space:nowrap;font-weight:600"><span class="avatar"><%= r.name[0].toUpperCase() %></span><%= r.name %></td>
+              <td><%= r.email %></td><td><%= r.age %></td><td><%= r.country %></td>
+              <td><% r.interests.forEach(i => { %><span class="tag"><%= i %></span><% }) %></td>
+              <td style="color:var(--muted);white-space:nowrap"><%= r.createdAt.toLocaleString() %></td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

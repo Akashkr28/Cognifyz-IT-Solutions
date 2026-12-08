@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title><%= title %> · Task 1</title>
+  <script src="/ui.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="logo">✦</span> Cognifyz Academy</div>
+    <button class="icon-btn" type="button" data-theme-toggle></button>
+  </div>
+
+  <main>
+    <section>
+      <span class="eyebrow">Level 1 · Task 1</span>
+      <h1>Start your <span class="grad-text">full stack</span> journey.</h1>
+      <p class="lead">Send us an enquiry. The form posts to an Express endpoint, and the reply page is rendered on the server with EJS.</p>
+      <ol class="steps">
+        <li><span class="num">1</span><span><b>HTML form</b>: semantic inputs with labels and built-in checks</span></li>
+        <li><span class="num">2</span><span><b>Express</b>: <code>POST /submit</code> parses the form body</span></li>
+        <li><span class="num">3</span><span><b>EJS</b>: the server builds the result page from your data</span></li>
+      </ol>
+    </section>
+
+    <form class="card" action="/submit" method="POST">
+      <h2>Student enquiry</h2>
+      <p class="sub">We'll get back to you within a day.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="course">Interested in</label>
+        <select id="course" name="course">
+          <option>Full Stack Development</option>
+          <option>Data Science</option>
+          <option>Machine Learning</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us a little about yourself"></textarea>
+      </div>
+
+      <button type="submit">Send enquiry →</button>
+    </form>
+  </main>
+
+  <footer>Rendered on the server at <code><%= new Date().toLocaleTimeString() %></code></footer>
+</body>
+</html>

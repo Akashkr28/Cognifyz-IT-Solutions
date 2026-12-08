@@ -1,0 +1,14 @@
+{
+  "name": "cognifyz-task-4",
+  "version": "1.0.0",
+  "description": "Level 2 / Task 4 - Complex form validation, dynamic DOM manipulation and client-side routing",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

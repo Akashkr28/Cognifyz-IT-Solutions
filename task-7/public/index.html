@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>API Explorer · Task 7</title>
+  <script src="/js/ui.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/ui.css" rel="stylesheet">
+  <style>
+    .panel-head { display: flex; align-items: center; gap: .75rem; margin-bottom: .25rem; }
+    .panel-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0; }
+    .panel-icon.weather { background: linear-gradient(135deg, rgba(14, 165, 233, .18), rgba(99, 102, 241, .18)); }
+    .panel-icon.github { background: linear-gradient(135deg, rgba(15, 23, 42, .12), rgba(99, 102, 241, .14)); }
+    [data-bs-theme='dark'] .panel-icon.github { background: rgba(255, 255, 255, .08); }
+    .weather-hero {
+      border-radius: 18px; padding: 20px; color: #fff; margin-bottom: 14px;
+      background: radial-gradient(400px 200px at 100% 0%, rgba(255, 255, 255, .25), transparent 60%), linear-gradient(135deg, #0ea5e9, #6366f1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 16px 30px -16px rgba(14, 165, 233, .7);
+      border: 1px solid rgba(255, 255, 255, .25);
+    }
+    .big-temp { font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+    .weather-hero .wx-icon { font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .2)); }
+    .day { background: var(--ui-surface-2); border: 1px solid var(--glass-border); border-radius: 14px; padding: 10px 4px; text-align: center; transition: transform .2s var(--ui-ease); }
+    .day:hover { transform: translateY(-2px); }
+    .avatar { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--ui-surface); box-shadow: 0 0 0 2px rgba(var(--ui-accent-rgb), .5); }
+    .repo { min-width: 0; background: var(--ui-surface-2); border: 1px solid var(--glass-border); border-radius: 12px; padding: 10px 12px; display: block; color: inherit; text-decoration: none; transition: border-color .2s, background-color .2s, transform .2s var(--ui-ease); }
+    .repo:hover { border-color: rgba(var(--ui-accent-rgb), .45); background: rgba(var(--ui-accent-rgb), .04); transform: translateX(2px); color: inherit; }
+    .quota .progress { height: 8px; border-radius: 99px; background: var(--ui-surface-2); }
+    .quota .progress-bar { border-radius: 99px; transition: width .4s var(--ui-ease); }
+    .ui-console .ok { color: #86efac; } .ui-console .warn { color: #fcd34d; } .ui-console .bad { color: #fca5a5; } .ui-console .dim { color: #64748b; }
+    .ui-skeleton { min-height: 160px; }
+    #githubOut .d-grid { grid-template-columns: minmax(0, 1fr); }
+  </style>
+</head>
+<body>
+  <nav class="navbar ui-nav py-2">
+    <div class="container flex-wrap gap-2">
+      <span class="navbar-brand ui-brand"><span class="ui-logo">⌁</span> API Explorer</span>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <div id="authArea" class="d-flex align-items-center gap-2"></div>
+        <button class="ui-icon-btn" type="button" data-theme-toggle></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-md-5">
+    <header class="mb-4">
+      <span class="ui-eyebrow">Level 4 · Task 7 · External APIs</span>
+      <h1 class="h2 fw-bold mt-2 mb-1">Live data from <span class="ui-grad-text">third-party APIs</span></h1>
+      <p class="text-muted mb-0">The browser only calls our server. The server calls Open-Meteo and GitHub, with OAuth, rate limits, timeouts and retries.</p>
+    </header>
+
+    <div id="banner" class="alert d-none" role="alert"></div>
+
+    <div class="row g-4">
+      <!-- Weather -->
+      <div class="col-lg-6">
+        <section class="card h-100">
+          <div class="card-body p-4">
+            <div class="panel-head">
+              <span class="panel-icon weather">🌦</span>
+              <div><h2 class="h5 fw-bold mb-0">Weather</h2><div class="small text-muted">via Open-Meteo · no key needed</div></div>
+            </div>
+            <form id="weatherForm" class="input-group my-3">
+              <input class="form-control" name="city" placeholder="City, e.g. Mumbai" aria-label="City" value="Mumbai" required minlength="2">
+              <button class="btn btn-primary" type="submit">Get forecast</button>
+            </form>
+            <div id="weatherOut"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- GitHub -->
+      <div class="col-lg-6">
+        <section class="card h-100">
+          <div class="card-body p-4">
+            <div class="panel-head">
+              <span class="panel-icon github">🐙</span>
+              <div><h2 class="h5 fw-bold mb-0">GitHub profile</h2><div class="small text-muted">via GitHub REST API · OAuth optional</div></div>
+            </div>
+            <form id="githubForm" class="input-group my-3">
+              <span class="input-group-text">@</span>
+              <input class="form-control" name="username" placeholder="username" aria-label="GitHub username" value="torvalds" required>
+              <button class="btn btn-primary" type="submit">Look up</button>
+            </form>
+            <div class="quota small mb-3" id="ghQuota"></div>
+            <div id="githubOut"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Our own rate limit -->
+    <section class="card mt-4">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="panel-head mb-0">
+            <span class="panel-icon weather">⏱</span>
+            <div><h2 class="h6 fw-bold mb-0">Our API rate limit</h2><div class="small text-muted">10 external lookups per minute (20 when signed in), read from the <code>RateLimit</code> header</div></div>
+          </div>
+          <button class="btn btn-soft text-danger" id="burst">⚡ Fire 15 requests at once</button>
+        </div>
+        <div class="quota mt-3" id="ourQuota"><span class="text-muted small">Make a request to see it.</span></div>
+        <h3 class="small fw-semibold text-muted mt-4 mb-2">Request log</h3>
+        <div class="ui-console p-3" id="log" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

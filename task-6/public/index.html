@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Task Board · Task 6</title>
+  <script src="/js/ui.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/ui.css" rel="stylesheet">
+  <link href="/css/board.css" rel="stylesheet">
+  <style>body.loading main, body.loading .user-area { visibility: hidden; }</style>
+</head>
+<body class="loading">
+  <nav class="navbar ui-nav py-2">
+    <div class="container gap-2">
+      <span class="navbar-brand ui-brand"><span class="ui-logo">▦</span> Task Board</span>
+      <div class="user-area d-flex align-items-center gap-2 ms-auto">
+        <div class="dropdown">
+          <button class="btn btn-soft d-flex align-items-center gap-2 py-1 ps-1 pe-3" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="mini-user" id="userInitial">?</span>
+            <span class="d-none d-sm-inline text-start lh-sm"><span class="d-block small fw-semibold" id="userName"></span><span class="d-block text-muted" style="font-size:.7rem" id="userRole">user</span></span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><span class="dropdown-item-text small text-muted" id="userEmail"></span></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item text-danger" id="logout">Log out</button></li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" id="newTask">+ New task <span class="ui-kbd ms-1 d-none d-md-inline-block" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)">N</span></button>
+        <button class="ui-icon-btn" type="button" data-theme-toggle></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-md-5">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+      <div>
+        <span class="ui-eyebrow">Level 3 · Task 6 · MongoDB + Auth</span>
+        <h1 class="h2 fw-bold mt-2 mb-1">Hi <span class="ui-grad-text" id="greetName"></span>, here are your tasks</h1>
+        <p class="text-muted mb-0">Stored in MongoDB and protected by a JWT in an httpOnly cookie. You only ever see your own tasks.</p>
+      </div>
+    </header>
+
+    <!-- Only shown to admins -->
+    <section id="adminPanel" class="card mb-4 d-none admin-card">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h6 fw-bold mb-0">🛡 Admin console</h2>
+            <p class="small text-muted mb-0">Only users with the <code>admin</code> role can see this or call <code>/api/admin/*</code>.</p>
+          </div>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="scopeAll">
+            <label class="form-check-label small fw-semibold" for="scopeAll">Show every user's tasks</label>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead><tr class="small text-muted"><th>User</th><th>Tasks</th><th>Role</th></tr></thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="ui-panel ui-stat"><div class="ui-stat-value" id="statTotal">–</div><div class="ui-stat-label">Total tasks</div></div></div>
+      <div class="col-6 col-lg-3"><div class="ui-panel ui-stat"><div class="ui-stat-value" id="statProgress">–</div><div class="ui-stat-label">In progress</div></div></div>
+      <div class="col-6 col-lg-3"><div class="ui-panel ui-stat"><div class="ui-stat-value text-danger" id="statOverdue">–</div><div class="ui-stat-label">Overdue</div></div></div>
+      <div class="col-6 col-lg-3"><div class="ui-panel ui-stat"><div class="d-flex justify-content-between align-items-baseline"><div class="ui-stat-value" id="statDone">–</div><div class="ui-stat-label">complete</div></div><div class="completion mt-2"><span id="completionBar"></span></div></div></div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="row g-2 mb-4 toolbar">
+      <div class="col-12 col-md-6">
+        <div class="search-wrap">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" class="form-control" placeholder="Search tasks…" aria-label="Search tasks">
+          <span class="ui-kbd d-none d-md-inline-block">/</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <select id="priority" class="form-select" aria-label="Filter by priority">
+          <option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <select id="sort" class="form-select" aria-label="Sort tasks">
+          <option value="-createdAt">Newest first</option>
+          <option value="createdAt">Oldest first</option>
+          <option value="-priority">Priority: high → low</option>
+          <option value="dueDate">Due date</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="error" class="alert alert-danger d-none" role="alert"></div>
+
+    <div class="row g-3" id="board">
+      <div class="col-md-4"><section class="board-col" data-status="todo"><header><span class="ui-dot"></span><h2>To do</h2><span class="count">0</span></header><div class="list d-grid gap-2"><div class="ui-skeleton"></div><div class="ui-skeleton"></div></div></section></div>
+      <div class="col-md-4"><section class="board-col" data-status="in-progress"><header><span class="ui-dot"></span><h2>In progress</h2><span class="count">0</span></header><div class="list d-grid gap-2"><div class="ui-skeleton"></div></div></section></div>
+      <div class="col-md-4"><section class="board-col" data-status="done"><header><span class="ui-dot"></span><h2>Done</h2><span class="count">0</span></header><div class="list d-grid gap-2"><div class="ui-skeleton"></div></div></section></div>
+    </div>
+
+    <details class="api-panel mt-5" open>
+      <summary>API calls made by this page <span class="ui-chip" id="apiCount">0</span></summary>
+      <div class="ui-console p-3 mt-2" id="apiLog" aria-live="polite"></div>
+    </details>
+    <p class="small text-muted mt-3 mb-0">Shortcuts: <span class="ui-kbd">N</span> new task · <span class="ui-kbd">/</span> search · <span class="ui-kbd">Esc</span> close</p>
+  </main>
+
+  <!-- Create / edit modal -->
+  <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="taskForm" novalidate>
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h5 fw-bold" id="modalTitle">New task</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="id">
+          <div class="mb-3">
+            <label class="form-label" for="f-title">Title</label>
+            <input class="form-control" id="f-title" name="title" placeholder="What needs doing?" required minlength="3" maxlength="100">
+            <div class="invalid-feedback" data-error="title"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="f-description">Description <span class="text-muted fw-normal">(optional)</span></label>
+            <textarea class="form-control" id="f-description" name="description" rows="3" maxlength="500" placeholder="Add a little more detail"></textarea>
+            <div class="invalid-feedback" data-error="description"></div>
+          </div>
+          <div class="row g-3">
+            <div class="col-sm-4">
+              <label class="form-label" for="f-status">Status</label>
+              <select class="form-select" id="f-status" name="status"><option value="todo">To do</option><option value="in-progress">In progress</option><option value="done">Done</option></select>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label" for="f-priority">Priority</label>
+              <select class="form-select" id="f-priority" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label" for="f-due">Due</label>
+              <input class="form-control" id="f-due" type="date" name="dueDate">
+              <div class="invalid-feedback" data-error="dueDate"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary px-4">Save task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

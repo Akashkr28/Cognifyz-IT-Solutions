@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Registered · Task 2</title>
+  <%- include('partials/styles') %>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="logo">✦</span> Cognifyz Academy</div>
+    <button class="icon-btn" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode"><span class="moon">☾</span><span class="sun">☀</span></button>
+  </div>
+  <main style="max-width:560px">
+    <div class="card" style="text-align:center">
+      <div class="card-body" style="padding:36px 28px">
+        <div style="width:72px;height:72px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:rgba(16,185,129,.12);color:var(--ok);animation:pop .5s .1s both">✓</div>
+        <h1 style="font-size:1.8rem;margin:0 0 6px">Welcome, <span class="grad-text"><%= record.name %></span>!</h1>
+        <p style="color:var(--muted);margin:0 0 18px">Your data passed server-side validation and was saved as registration <strong style="color:var(--text)">#<%= record.id %></strong>.</p>
+        <div style="margin-bottom:24px"><% record.interests.forEach(i => { %><span class="tag"><%= i %></span><% }) %></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="button secondary" href="/" style="flex:1">Register another</a>
+          <a class="button" href="/registrations" style="flex:1">See all registrations →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
