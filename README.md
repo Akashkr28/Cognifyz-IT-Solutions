@@ -2,6 +2,8 @@
 
 Each task is a **separate, runnable project** in its own folder, as the internship brief asks ("make a separate file of each level"). The tasks build on each other: the same ideas get more advanced from one folder to the next.
 
+![Task 6: Task Board with MongoDB, JWT authentication and an admin console](docs/screenshots/task6-admin-board.jpg)
+
 | Level | Task | Folder | Port | What it shows |
 |---|---|---|---|---|
 | 1 · Beginner | 1. HTML structure & basic server | [task-1](task-1) | 3001 | HTML form → Express `POST` endpoint → page rendered on the server with EJS |
@@ -12,6 +14,32 @@ Each task is a **separate, runnable project** in its own folder, as the internsh
 | 3 · Advanced | 6. Database & authentication | [task-6](task-6) | 3006 | **MongoDB** (Mongoose), bcrypt, JWT in httpOnly cookies, per-user data, admin role |
 | 4 · Expert | 7. External APIs & OAuth | [task-7](task-7) | 3007 | Open-Meteo + GitHub APIs, **GitHub OAuth 2.0**, rate limiting, timeouts/retries, central error handling |
 | 4 · Expert | 8. Advanced server-side | [task-8](task-8) | 3008 | Custom middleware (request id, logging, timing), **BullMQ + Redis** job queue with live progress (SSE), Redis caching |
+
+## Screenshots
+
+Every task has a glass-style UI with a light/dark toggle.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/task1-form.jpg" alt="Task 1: enquiry form rendered with EJS"><br><b>Task 1</b>: HTML form, Express and EJS</td>
+    <td width="50%"><img src="docs/screenshots/task2-validation.jpg" alt="Task 2: registration form with live validation"><br><b>Task 2</b>: inline validation with a progress bar</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/task3-hero.jpg" alt="Task 3: landing page hero"><br><b>Task 3</b>: responsive landing page</td>
+    <td><img src="docs/screenshots/task3-features-dark.jpg" alt="Task 3: glass feature cards in dark mode"><br><b>Task 3</b>: glass cards in dark mode</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/task4-register-dark.jpg" alt="Task 4: sign-up form with live preview"><br><b>Task 4</b>: complex validation and a live preview</td>
+    <td><img src="docs/screenshots/task5-board.jpg" alt="Task 5: drag-and-drop Kanban board"><br><b>Task 5</b>: REST API and drag-and-drop Kanban</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/task6-login-dark.jpg" alt="Task 6: sign-in page"><br><b>Task 6</b>: sign-in (bcrypt + JWT)</td>
+    <td><img src="docs/screenshots/task7-apis-dark.jpg" alt="Task 7: weather and GitHub data"><br><b>Task 7</b>: external APIs, OAuth and rate limits</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/task8-jobs-cache.jpg" alt="Task 8: background jobs and Redis cache"><br><b>Task 8</b>: BullMQ job queue with live progress, plus Redis cache MISS → HIT</td>
+  </tr>
+</table>
 
 ## Prerequisites
 
