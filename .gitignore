@@ -8,3 +8,6 @@ reports/
 
 # Demo video (large; upload it to LinkedIn instead)
 demo-video/*.mp4
+
+# Zips for the submission form
+submission/
