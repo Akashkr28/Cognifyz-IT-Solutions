@@ -5,3 +5,6 @@ node_modules/
 data/*.json
 logs/*.log
 reports/
+
+# Demo video (large; upload it to LinkedIn instead)
+demo-video/*.mp4

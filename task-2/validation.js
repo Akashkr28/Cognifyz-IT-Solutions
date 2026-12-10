@@ -16,7 +16,7 @@ function validateRegistration(body) {
     name: (body.name || '').trim(),
     email: (body.email || '').trim().toLowerCase(),
     phone: (body.phone || '').replace(/[\s-]/g, ''),
-    age: Number(body.age),
+    age: body.age === '' || body.age == null ? NaN : Number(body.age), // empty stays empty, not 0
     gender: body.gender || '',
     country: body.country || '',
     interests: toArray(body.interests),
